@@ -68,6 +68,10 @@ code,.mono{font-family:var(--mono);font-size:.9em}
 .mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}.mosaic .h3{grid-row:span 3}.mosaic .h4{grid-row:span 4}
 .collage figcaption{margin-top:10px}
 figure.narrow{max-width:560px}
+.next{display:block;border:1px solid var(--blue);padding:22px 26px;margin:48px 0 0;text-decoration:none;background:var(--sky-soft);color:var(--ink)}
+.next small{display:block;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.next strong{font-weight:300;font-size:26px}
+.next:hover{background:var(--sky)}
 @media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaic .w2{grid-column:span 2}.mosaic .h3,.mosaic .h4{grid-row:span 2}}
 footer{margin-top:72px;border-top:1px solid var(--silver);padding:32px 0 56px;font-size:14px;color:#3b5878;background:var(--silver-soft)}
 footer ol{padding-left:20px;margin:8px 0}
@@ -389,6 +393,7 @@ footer li{margin-bottom:6px}
 <section id="machines">
   <h2><span class="n">06</span>Cutting it by machine</h2>
   <p>No boys with chisels. Quarries already free blocks with diamond wire saws, and the same technology is used for finishing: water-cooled diamond wire and bridge saws cut blocks with high precision and less waste. CNC saws and multi-axis machining centres then cut posts to length and bore the dowel sockets to a tolerance a mason's mallet can't match. The quarry-face finish stays on the outside. Only the ends and the sockets are machined, which is the cheap bit.</p>
+  <figure class="narrow"><img src="img/04-robot-milling.jpg" alt="KUKA six-axis robot arm milling a marble statue" loading="lazy"><figcaption>Fig. 7 — A KUKA six-axis robot arm milling a marble statue. Image: Jinan Artech CNC (robot-cnc.com) product listing; rights not confirmed. See <a href="howto.html#step-5">How-to, step 5</a>.</figcaption></figure>
   <div class="grid2">
     <figure><div class="slot">IMAGE 04 · DIAMOND WIRE SAW<br>/img/04-wire-saw.jpg</div><figcaption>Fig. 7a — Wire saw in the quarry.</figcaption></figure>
     <figure><div class="slot">IMAGE 05 · CNC STONE BRIDGE SAW<br>/img/05-cnc-saw.jpg</div><figcaption>Fig. 7b — CNC cutting of post ends.</figcaption></figure>
@@ -421,6 +426,8 @@ footer li{margin-bottom:6px}
   <p><span class="pill opinion">Opinion</span> The video's own moral, "buildings are lying to us", is a bit rich as a rhetorical flourish. A thin stone veneer on a steel frame isn't a lie, it's a cost decision. Worth being honest about that, or the argument invites an easy rebuttal.</p>
 </section>
 
+<a class="next" href="howto.html"><small>Next page →</small><strong>How to build it</strong><br><span class="small">Ten steps from an empty site to a stone frame, based on how Clerkenwell was built.</span></a>
+
 </main>
 
 <footer>
@@ -441,7 +448,7 @@ footer li{margin-bottom:6px}
       <li>WikiHouse, <a href="https://www.wikihouse.cc/design/designing-for-wikihouse">Designing for WikiHouse</a></li>
       <li>EPD, <a href="https://www.environdec.com/library/epd26742">Reneszánsz Kőfaragó, diamond wire saw quarrying</a></li>
     </ol>
-    <p class="small"><b>Image credits.</b> Photographs from the Clerkenwell shoot: Timothy Soar / GROUPWORK + Amin Taha Architects (via ArchDaily). Drawings: Groupwork. Crane, ammonite and quarry images: source to be confirmed. Check rights before publishing.</p>
+    <p class="small"><b>Image credits.</b> Photographs from the Clerkenwell shoot: Timothy Soar / GROUPWORK + Amin Taha Architects (via ArchDaily). Drawings: Groupwork. Robot milling image: Jinan Artech CNC (robot-cnc.com) product listing, rights not confirmed. Crane, ammonite and quarry images: source to be confirmed. Check rights before publishing.</p>
     <p class="small">Working draft. Engineering figures are illustrative and must be checked by a chartered structural engineer. CC BY-SA 4.0.</p>
   </div>
 </footer>

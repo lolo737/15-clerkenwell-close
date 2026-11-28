@@ -65,6 +65,10 @@ code,.mono{font-family:var(--mono);font-size:.9em}
 .mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}.mosaic .h3{grid-row:span 3}.mosaic .h4{grid-row:span 4}
 .collage figcaption{margin-top:10px}
 figure.narrow{max-width:560px}
+.next{display:block;border:1px solid var(--blue);padding:22px 26px;margin:48px 0 0;text-decoration:none;background:var(--sky-soft);color:var(--ink)}
+.next small{display:block;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.next strong{font-weight:300;font-size:26px}
+.next:hover{background:var(--sky)}
 @media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaic .w2{grid-column:span 2}.mosaic .h3,.mosaic .h4{grid-row:span 2}}
 footer{margin-top:72px;border-top:1px solid var(--silver);padding:32px 0 56px;font-size:14px;color:#3b5878;background:var(--silver-soft)}
 footer ol{padding-left:20px;margin:8px 0}
@@ -83,6 +87,7 @@ footer li{margin-bottom:6px}
 <p class="lede">From an empty Dublin site to a stone frame, step by step, following how 15 Clerkenwell Close was actually built. Machines do the cutting. Humans do the thinking.</p>
 <div class="meta"><a href="index.html" style="color:inherit">← BACK TO OPEN ASHLAR</a> · 28 NOV 2026</div>
 </div></header>
+<nav><div class="wrap"><a href="index.html">← Open Ashlar</a><a href="#team">Team</a><a href="#step-1">Steps</a><a href="#cost">Cost</a><a href="#who">Who to call</a><a href="shaping.html">Shaping ↗</a></div></nav>
 <main class="wrap">
 
 <section>
@@ -90,7 +95,7 @@ footer li{margin-bottom:6px}
 </section>
 
 <section>
-<h2><span class="n">THE TEAM</span>Who you need before you cut anything</h2>
+<h2 id="team"><span class="n">THE TEAM</span>Who you need before you cut anything</h2>
 <table>
 <tr><th>Role</th><th>What they do</th><th>Clerkenwell had</th></tr>
 <tr><td>Architect</td><td>Grid, façade, ground floor, planning drawings</td><td>Groupwork</td></tr>
@@ -102,7 +107,7 @@ footer li{margin-bottom:6px}
 </section>
 
 <section>
-<div class="step" data-n="1"><h3>1 · Site, planning and the drawings you can't change</h3>
+<div class="step" id="step-1" data-n="1"><h3>1 · Site, planning and the drawings you can't change</h3>
 <p>Apply for planning with the stone frame drawn accurately. Clerkenwell's lesson is the planning fight: the council issued a second demolition order saying the built design differed from the approved one, and the architect only won on appeal in 2019. Whatever you show in planning is what you must build. Show the raw stone face and the real joints, not a tidy sketch.</p>
 <div class="kv"><b>Output</b> planning permission that describes the stone as it will really look</div></div>
 
@@ -128,8 +133,10 @@ footer li{margin-bottom:6px}
 </table>
 <div class="kv"><b>Output</b> coded stone schedule, with end-cut and socket positions</div></div>
 
-<div class="step" data-n="5"><h3>5 · Cut it: quarry, saw, bore</h3>
+<div class="step" id="step-5" data-n="5"><h3>5 · Cut it: quarry, saw, bore</h3>
 <p>At the quarry, large blocks are freed from the rock using diamond wire or belt saws, then moved to the mill. Wire saws are now used by most stone producers to cut a smoother surface, reduce finishing and subdivide large blocks for transport. At the mill, a CNC machine saws the blocks to length and bores the fixing pockets to tolerance. Leave the faces as split. Webb Yates describes the Clerkenwell finish as stone left largely as cut from the quarry, split along the bedding planes, with lightly worked smooth edges for contrast.</p>
+<figure class="narrow"><img src="img/04-robot-milling.jpg" alt="KUKA six-axis robot arm milling a marble statue" loading="lazy"><figcaption>Fig. H1 — A KUKA six-axis robot arm milling a marble statue. Image: Jinan Artech CNC (robot-cnc.com) product listing; rights not confirmed.</figcaption></figure>
+<p><b>The detail is on its own page:</b> <a href="shaping.html">How the stone gets its shape</a> covers machines, tolerances and the cutting list.</p>
 <div class="kv"><b>Machines</b> diamond wire saw · CNC bridge or 5-axis saw · <b>Output</b> numbered blocks, ready to pack</div></div>
 
 <div class="step" data-n="6"><h3>6 · Build the concrete frame first</h3>
@@ -153,12 +160,12 @@ footer li{margin-bottom:6px}
 </section>
 
 <section>
-<h2><span class="n">PROGRAMME &amp; COST</span>What it took at Clerkenwell</h2>
+<h2 id="cost"><span class="n">PROGRAMME &amp; COST</span>What it took at Clerkenwell</h2>
 <p>Start on site was June 2016 and completion November 2017, so about 17 months. The gross internal floor area was around 2,045 m², and the construction cost was reported as £4.6 million, about £2,250 per m². That's a London 2017 figure for one particular building, so don't use it as a Dublin price. Use it to check you're in a sensible range once you have a real quote.</p>
 </section>
 
 <section>
-<h2><span class="n">WHO TO CALL</span>Starting list</h2>
+<h2 id="who"><span class="n">WHO TO CALL</span>Starting list</h2>
 <table>
 <tr><th>Who</th><th>Why</th></tr>
 <tr><td>The Stonemasonry Company (Rutland, UK)</td><td>Cut the Clerkenwell stone and runs structural stone projects</td></tr>
@@ -167,7 +174,8 @@ footer li{margin-bottom:6px}
 <tr><td>Irish quarries and masons</td><td>To find, since local supply would cut transport carbon</td></tr>
 </table>
 <p>The ask to Groupwork and The Stonemasonry Company is simple: could you share the stone schedule and connection details for Clerkenwell? Amin Taha has said he wants this approach copied.</p>
-<p><a class="back" href="index.html">← Back to Open Ashlar</a></p>
+<a class="next" href="shaping.html"><small>Next page →</small><strong>How the stone gets its shape: machines, tolerances, cutting list</strong></a>
+<a class="back" href="index.html">← Previous page: Open Ashlar, the idea and the numbers</a>
 </section>
 </main>
 

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the stone gets its shape — OPEN ASHLAR</title>
+<meta name="description" content="From quarry block to finished stone post: the machines, the tolerances and a cutting-list tool for the Open Ashlar module.">
+<style>
+:root{
+  --sky:#a9d4f5; --sky-soft:#e6f3fd; --blue:#1f5a9e; --ink:#0c2a4d;
+  --silver:#c4ccd6; --silver-soft:#eef1f5; --white:#ffffff; --grid:rgba(31,90,158,.07);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--sans);background:var(--white);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-soft) 70%,rgba(255,255,255,0) 100%);padding:72px 0 64px;border-bottom:1px solid var(--silver)}
+.tag{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+h1{font-weight:200;font-size:clamp(40px,8vw,84px);letter-spacing:.06em;line-height:1;margin:18px 0 20px}
+h1 b{font-weight:600}
+.lede{font-size:20px;max-width:640px;color:var(--ink);margin:0}
+.meta{margin-top:28px;font:12px var(--mono);color:var(--blue);letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--silver)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+section{padding:56px 0 8px}
+h2{font-weight:300;font-size:30px;letter-spacing:.02em;margin:0 0 6px}
+h2 .n{font:12px var(--mono);color:var(--blue);letter-spacing:.2em;display:block;margin-bottom:8px}
+h3{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:32px 0 8px}
+p{margin:0 0 16px}
+.small{font-size:14px;color:#3b5878}
+.box{border:1px solid var(--blue);background:rgba(255,255,255,.9);padding:22px 24px;margin:28px 0;position:relative}
+.box::before{content:attr(data-label);position:absolute;top:-9px;left:16px;background:var(--white);padding:0 8px;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.box ol{margin:8px 0 14px;padding-left:22px}
+.box li{margin-bottom:8px}
+.energy{background:var(--sky-soft);border-left:3px solid var(--blue);padding:14px 18px;margin:14px 0 0;font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-size:15px;background:rgba(255,255,255,.9)}
+th,td{border-bottom:1px solid var(--silver);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue)}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.pill{display:inline-block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--silver);margin-right:6px}
+.pill.fact{border-color:var(--blue);color:var(--blue)}
+.pill.opinion{background:var(--silver-soft)}
+.pill.spec{background:var(--blue);color:#fff;border-color:var(--blue)}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--white);border:1px solid var(--silver)}
+figcaption{font:12px/1.5 var(--mono);color:#3b5878;margin-top:8px;letter-spacing:.04em}
+.slot{border:1px dashed var(--blue);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:12px/1.6 var(--mono);letter-spacing:.08em;color:var(--blue);background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(31,90,158,.06) 11px 12px)}
+figure img{width:100%;display:block;border:1px solid var(--silver)}
+figure.has .slot{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr} td.num,th.num{white-space:normal} table{font-size:14px} th,td{padding:8px 6px}}
+.callout{background:var(--silver-soft);border-left:3px solid var(--silver);padding:14px 18px;margin:20px 0;font-size:15.5px}
+code,.mono{font-family:var(--mono);font-size:.9em}
+
+.collage{max-width:1100px;margin:36px auto 0;padding:0 24px}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;grid-auto-flow:dense;gap:6px}
+.mosaic a{position:relative;display:block;overflow:hidden;border:1px solid var(--silver);background:var(--silver-soft)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) contrast(1.03);transition:filter .3s}
+.mosaic a::after{content:"";position:absolute;inset:0;background:var(--sky);mix-blend-mode:multiply;opacity:.28;transition:opacity .3s;pointer-events:none}
+.mosaic a:hover img{filter:none}.mosaic a:hover::after{opacity:0}
+.mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}.mosaic .h3{grid-row:span 3}.mosaic .h4{grid-row:span 4}
+.collage figcaption{margin-top:10px}
+figure.narrow{max-width:560px}
+.next{display:block;border:1px solid var(--blue);padding:22px 26px;margin:48px 0 0;text-decoration:none;background:var(--sky-soft);color:var(--ink)}
+.next small{display:block;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.next strong{font-weight:300;font-size:26px}
+.next:hover{background:var(--sky)}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaic .w2{grid-column:span 2}.mosaic .h3,.mosaic .h4{grid-row:span 2}}
+footer{margin-top:72px;border-top:1px solid var(--silver);padding:32px 0 56px;font-size:14px;color:#3b5878;background:var(--silver-soft)}
+footer ol{padding-left:20px;margin:8px 0}
+footer li{margin-bottom:6px}
+
+.back{display:inline-block;margin:22px 0 0;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.chain{counter-reset:c;list-style:none;margin:18px 0;padding:0}
+.chain li{counter-increment:c;border-left:2px solid var(--blue);padding:2px 0 14px 22px;margin:0;position:relative}
+.chain li::before{content:counter(c);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:600 12px/26px var(--mono);text-align:center}
+.chain b{display:block;font-size:15px}
+.chain span{font:12px/1.6 var(--mono);color:#3b5878}
+pre.cmd{background:var(--ink);color:#d9ecfb;padding:14px 16px;border-radius:4px;overflow-x:auto;font:12.5px/1.6 var(--mono)}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="tag">Open Ashlar · shaping · working draft v0.1</div>
+<h1>HOW THE STONE <b>GETS ITS SHAPE</b></h1>
+<p class="lede">A raw block goes in one end and a numbered post comes out the other. Here is what happens in between, which machine does it, how exact it has to be, and a script that writes the cutting list.</p>
+<div class="meta"><a href="howto.html" style="color:inherit">← BACK TO THE HOW-TO</a> · 28 NOV 2026</div>
+</div></header>
+<nav><div class="wrap"><a href="index.html">← Open Ashlar</a><a href="howto.html">How-to</a><a href="#chain">The chain</a><a href="#machines">Machines</a><a href="#tolerances">Tolerances</a><a href="#robots">Robots</a><a href="#cutlist">Cutting list</a><a href="#ask">Ask the quarry</a></div></nav>
+<main class="wrap">
+
+<section>
+<div class="callout"><span class="pill fact">Read this first</span> Three kinds of statement on this page. <b>Sourced</b> means a manufacturer's spec sheet, a standards summary or a published interview, and it is linked at the bottom. <b>Draft</b> means a number I chose for the Open Ashlar module, and an engineer must replace it. <b>Open</b> means nobody has told me yet. Vendor speed figures are the sellers' own claims, not measurements.</div>
+</section>
+
+<section>
+<h2 id="chain"><span class="n">01 · THE CHAIN</span>Quarry block to finished post</h2>
+<p>Clerkenwell's stone is dimensioned only at the ends. The long faces stay as the quarry left them. That is the key to the whole idea: the machine only has to be exact in a few places, and everywhere else it can leave the stone alone.</p>
+<ol class="chain">
+<li><b>Free the block at the quarry</b><span>Diamond wire saw, bench by bench. Vendors quote roughly 8 to 25 m² of cut face per hour on soft stone such as limestone and marble, much slower on hard granite. Sellers' figures, so treat as ceilings.</span></li>
+<li><b>Order a blank, not a finished post</b><span>Draft: 420 × 420 × 3,050 mm for a 400 × 400 × 3,000 mm post. That is 10 mm extra per face and 25 mm per end, about 11% of the blank trimmed away.</span></li>
+<li><b>Square and cut to length</b><span>CNC bridge saw. Both end faces cut flat and parallel to each other. This is where the exact length is made.</span></li>
+<li><b>Bore the dowel sockets</b><span>Same machine or a CNC centre. Two Ø32 mm sockets, 100 mm deep, at head and foot (draft numbers).</span></li>
+<li><b>Work the edges</b><span>The light, smooth arris that contrasts with the raw face. Bridge saw tilt head or hand finishing.</span></li>
+<li><b>Inspect, mark, pack in install order</b><span>Every post gets its code from the schedule, measured and ticked off. Load the lorry in the order the crane will want it.</span></li>
+</ol>
+</section>
+
+<section>
+<h2 id="machines"><span class="n">02 · MACHINES</span>What the real machines can do</h2>
+<table>
+<tr><th>Machine</th><th>Job</th><th>Published envelope</th></tr>
+<tr><td>Diamond wire saw (quarry)</td><td>Frees and divides blocks</td><td>Seller claims for limestone and marble: about 8–25 m²/h, wire life 30–100 m² per metre of wire</td></tr>
+<tr><td>Biesse Master Cut Pro C W (5-axis bridge saw)</td><td>Slabs and small-to-medium blocks</td><td>Blade cuts up to 300 mm (350 mm optional) deep; table 3,500 × 2,000 mm</td></tr>
+<tr><td>Biesse Master Multi Pro S WT (5-axis)</td><td>Slabs and large blocks, 3D shaping</td><td>Vertical blade travel 1,000 to 2,000 mm depending on model; table 3,500 × 2,000 mm</td></tr>
+<tr><td>CMS Brembana Venkon (5-axis)</td><td>Cutting with a disc or a milling tool</td><td>Max thickness 200 mm with the 90° saw unit; bench 3,600 × 2,000 mm</td></tr>
+<tr><td>Thibaut TC1600</td><td>Thick stone, funerary and decorative work</td><td>Capacity up to 650 mm thickness</td></tr>
+</table>
+<div class="callout"><span class="pill spec">Our first real problem</span> A 420 mm blank is thicker than the 300–350 mm a standard bridge saw blade cuts in one pass. Options: flip the block and cut from both sides (watch the line where the two cuts meet), or pick a machine with deeper capacity from the list above. This is exactly the kind of thing the standard has to settle before anyone orders stone. Also open: can a quarry deliver a 3.05 m long block at all?</div>
+</section>
+
+<section>
+<h2 id="tolerances"><span class="n">03 · TOLERANCES</span>How exact is exact?</h2>
+<p><b>Sourced.</b> The European standard for dimensional stonework, EN 12059, sets limits on thickness, length and width, flatness and angles. The published summary gives, for example, ±3 mm thickness for units 30–80 mm and ±5 mm above 80 mm, and flatness of no more than 0.2% of length and 3 mm, except for natural cleft faces. Suppliers can offer stricter figures. I have only seen a summary, not the full text, so buy the standard before you rely on it. Measurement follows EN 13373.</p>
+<p><b>Draft.</b> My proposed targets for the Open Ashlar post. An engineer must confirm every one.</p>
+<table>
+<tr><th>Feature</th><th>Draft target</th><th>Why</th></tr>
+<tr><td>Post length, end to end</td><td class="num">±1 mm</td><td>Four storeys can stack to ±4 mm worst case, which the shim bed absorbs</td></tr>
+<tr><td>End faces</td><td class="num">flat to 0.5 mm, parallel</td><td>The load goes through the ends, so they must bed evenly</td></tr>
+<tr><td>Socket position</td><td class="num">±1 mm</td><td>The dowel has to find its hole on site</td></tr>
+<tr><td>Socket diameter and depth</td><td class="num">Ø32 +0.5 / 0, 100 +5 / 0 mm</td><td>Tight enough to locate, loose enough to drop on</td></tr>
+<tr><td>Cross-section (400 mm)</td><td class="num">±5 mm</td><td>Raw face, so the bigger band is fine</td></tr>
+<tr><td>Long faces</td><td>as split or sawn</td><td>This is the look</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="robots"><span class="n">04 · ROBOTS</span>When to use the robot arm</h2>
+<p>Bridge saws are for straight, repeatable work, and every plain post goes there. A six-axis robot such as the KUKA in the photo earns its place on three-dimensional work: carved capitals, the worked-stone ground floor, anything curved. A published case shows a KUKA KR 240 milling marble elements with robot CAM software, with attention to surface quality against cycle time. Monumental Labs, a company doing this commercially, says in an interview that its robots grind for long hours, even overnight, with people adding the finishing touches, and that cutting speed is limited by physics, so the gain comes from less time spent planning each cut.</p>
+<p>For the module, that means two tracks: <b>plain posts by saw</b>, <b>expressive ground floor by robot</b>. Marble and granite are the same story with slower cutting and faster tool wear. I have no sourced time-per-post for robot milling of building stone, so there is none here.</p>
+</section>
+
+<section>
+<h2 id="data"><span class="n">05 · THE DATA</span>From drawing to machine</h2>
+<p>The chain of files is the same for every shop: a coded schedule (one line per piece, as in the CSV below), then a 3D model or drawing per piece, then CAM software that turns it into toolpaths, then the machine's own program. Robot CAM packages exist for this; ENCY, for one, is shown in the marble case above. The Open Ashlar bet is that if the schedule format is open and the piece shapes are simple, any fabricator can pick the files up and cut without a custom conversation each time.</p>
+</section>
+
+<section>
+<h2 id="cutlist"><span class="n">06 · CUTTING LIST</span>Run it yourself</h2>
+<p>The page ships with <a href="cutlist.py">cutlist.py</a>, a plain Python script with no installs. Put it in your Downloads folder, then in Terminal:</p>
+<pre class="cmd">cd ~/Downloads
+python3 cutlist.py --bays 5 --storeys 4</pre>
+<p>It prints a summary and writes <b>cutlist.csv</b>, one row per post, in the same folder. Result for the worked example, five bays and four storeys:</p>
+<table>
+<tr><th>Item</th><th class="num">Value</th></tr>
+<tr><td>Posts</td><td class="num">24 (6 lines × 4 storeys)</td></tr>
+<tr><td>Finished post</td><td class="num">400 × 400 × 3,000 mm, about 1,152 kg</td></tr>
+<tr><td>Blank to order</td><td class="num">420 × 420 × 3,050 mm, about 1,291 kg</td></tr>
+<tr><td>Stone: finished / ordered</td><td class="num">11.5 m³ (27.6 t) / 12.9 m³ (31.0 t)</td></tr>
+<tr><td>Dowel sockets</td><td class="num">48</td></tr>
+<tr><td>Sawn area</td><td class="num">about 5.5 m² per post, 131 m² total</td></tr>
+<tr><td>Saw passes through a 420 mm blank (300 mm blade)</td><td class="num">2 per cut</td></tr>
+</table>
+<p>Density is assumed at 2,400 kg/m³. Replace it with the tested figure for your stone. To get hours, add <code>--rate</code> with your fabricator's own m²/h; I have deliberately not baked one in. Other switches: <code>--section</code>, <code>--height</code>, <code>--saw-depth</code>, <code>--end-trim</code>, <code>--face-trim</code>.</p>
+</section>
+
+<section>
+<h2 id="ask"><span class="n">07 · ASK THE QUARRY</span>The questions that decide everything</h2>
+<table>
+<tr><th>Question</th><th>Because</th></tr>
+<tr><td>What is the longest block you can extract and deliver?</td><td>Decides whether a 3.05 m blank exists, or whether posts need a joint</td></tr>
+<tr><td>What are the tested crush and bending strengths of this bed?</td><td>Every post size depends on it</td></tr>
+<tr><td>Which direction is the bedding, and which way do you cut?</td><td>Stone is weaker across the bed, and posts must be loaded the right way</td></tr>
+<tr><td>What saw depth and table size does your mill have?</td><td>The 420 mm problem above</td></tr>
+<tr><td>What tolerances do you hold as standard, and what do stricter ones cost?</td><td>Compare with the draft targets in section 03</td></tr>
+<tr><td>What is your price per m³ of blank, and your offcut and waste policy?</td><td>Real cost, and a chance to use offcuts</td></tr>
+</table>
+<a class="next" href="howto.html"><small>← Previous page</small><strong>How to build it: the ten steps</strong></a>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Sources</b><ol>
+<li>BSI, <a href="https://knowledge.bsigroup.com/products/natural-stone-products-dimensional-stone-work-requirements">BS EN 12059 summary</a>; iTeh, <a href="https://standards.iteh.ai/catalog/standards/cen/a2448eca-2c30-4f23-9a92-823b68786ade/en-12059-2008a1-2011">EN 12059:2008+A1:2011</a> (tolerance bands, flatness, EN 13373 measurement)</li>
+<li>Biesse, <a href="https://biesse.com/ch/de/machines-stone/stone-cutting/master-cut-pro-c-w">Master Cut Pro C W</a> and <a href="https://biesse.com/au/en/machines-stone/stone-multi-machining/master-multi-pro-s-wt/">Master Multi Pro S WT</a></li>
+<li>CMS, <a href="https://www.scmgroup.com/en/cmsstone/bridge-saws.c112536/5-axes-bridge-saws.115402/brembana-venkon.71274">Brembana Venkon</a>; Thibaut, <a href="https://www.thibaut.fr/en/5-axis-stone-working-machines/">5-axis stone machines</a></li>
+<li>Diamond wire vendors' claims: <a href="https://m.made-in-china.com/product/Marble-Quarry-Dry-and-Wet-Cutting-Spring-Diamond-Wire-Saw-1974088992.html">Made-in-China listing</a>; <a href="https://keentool.en.made-in-china.com/product/loEQuODxOIkH/China-Diamond-Wire-Saw-for-Cutting-Stone.html">KEEN listing</a> (seller figures, not tested)</li>
+<li>ENCY, <a href="https://encycam.com/?p=55884">Advanced Robotic Milling for Artistic Stone</a> (KUKA KR 240 marble milling)</li>
+<li>Architectural Record, <a href="https://www.architecturalrecord.com/articles/18004-monumental-labs-turns-to-automation-and-robots-to-revive-the-art-of-stone-carving">Monumental Labs interview</a></li>
+<li>Robot photo: Jinan Artech CNC, <a href="https://www.robot-cnc.com/Robot-CNC-Arm-For-Carving-Stone-Marble-Wood-EPS-Stone-3D-Sculpture-mould-CNC-Milling-robot-pd507361398.html">robot-cnc.com listing</a>; rights not confirmed</li>
+</ol><p class="small">Working draft. Not engineering advice. CC BY-SA 4.0.</p></div></footer>
+</body></html>
