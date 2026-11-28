@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to build it — OPEN ASHLAR</title>
+<meta name="description" content="A practical sequence for building a structural stone frame on an empty Dublin site, based on how 15 Clerkenwell Close was built.">
+<style>
+:root{
+  --sky:#a9d4f5; --sky-soft:#e6f3fd; --blue:#1f5a9e; --ink:#0c2a4d;
+  --silver:#c4ccd6; --silver-soft:#eef1f5; --white:#ffffff; --grid:rgba(31,90,158,.07);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--sans);background:var(--white);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-soft) 70%,rgba(255,255,255,0) 100%);padding:72px 0 64px;border-bottom:1px solid var(--silver)}
+.tag{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+h1{font-weight:200;font-size:clamp(40px,8vw,84px);letter-spacing:.06em;line-height:1;margin:18px 0 20px}
+h1 b{font-weight:600}
+.lede{font-size:20px;max-width:640px;color:var(--ink);margin:0}
+.meta{margin-top:28px;font:12px var(--mono);color:var(--blue);letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--silver)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+section{padding:56px 0 8px}
+h2{font-weight:300;font-size:30px;letter-spacing:.02em;margin:0 0 6px}
+h2 .n{font:12px var(--mono);color:var(--blue);letter-spacing:.2em;display:block;margin-bottom:8px}
+h3{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:32px 0 8px}
+p{margin:0 0 16px}
+.small{font-size:14px;color:#3b5878}
+.box{border:1px solid var(--blue);background:rgba(255,255,255,.9);padding:22px 24px;margin:28px 0;position:relative}
+.box::before{content:attr(data-label);position:absolute;top:-9px;left:16px;background:var(--white);padding:0 8px;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.box ol{margin:8px 0 14px;padding-left:22px}
+.box li{margin-bottom:8px}
+.energy{background:var(--sky-soft);border-left:3px solid var(--blue);padding:14px 18px;margin:14px 0 0;font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-size:15px;background:rgba(255,255,255,.9)}
+th,td{border-bottom:1px solid var(--silver);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue)}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.pill{display:inline-block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--silver);margin-right:6px}
+.pill.fact{border-color:var(--blue);color:var(--blue)}
+.pill.opinion{background:var(--silver-soft)}
+.pill.spec{background:var(--blue);color:#fff;border-color:var(--blue)}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--white);border:1px solid var(--silver)}
+figcaption{font:12px/1.5 var(--mono);color:#3b5878;margin-top:8px;letter-spacing:.04em}
+.slot{border:1px dashed var(--blue);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:12px/1.6 var(--mono);letter-spacing:.08em;color:var(--blue);background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(31,90,158,.06) 11px 12px)}
+figure img{width:100%;display:block;border:1px solid var(--silver)}
+figure.has .slot{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr} td.num,th.num{white-space:normal} table{font-size:14px} th,td{padding:8px 6px}}
+.callout{background:var(--silver-soft);border-left:3px solid var(--silver);padding:14px 18px;margin:20px 0;font-size:15.5px}
+code,.mono{font-family:var(--mono);font-size:.9em}
+
+.collage{max-width:1100px;margin:36px auto 0;padding:0 24px}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;grid-auto-flow:dense;gap:6px}
+.mosaic a{position:relative;display:block;overflow:hidden;border:1px solid var(--silver);background:var(--silver-soft)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) contrast(1.03);transition:filter .3s}
+.mosaic a::after{content:"";position:absolute;inset:0;background:var(--sky);mix-blend-mode:multiply;opacity:.28;transition:opacity .3s;pointer-events:none}
+.mosaic a:hover img{filter:none}.mosaic a:hover::after{opacity:0}
+.mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}.mosaic .h3{grid-row:span 3}.mosaic .h4{grid-row:span 4}
+.collage figcaption{margin-top:10px}
+figure.narrow{max-width:560px}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaic .w2{grid-column:span 2}.mosaic .h3,.mosaic .h4{grid-row:span 2}}
+footer{margin-top:72px;border-top:1px solid var(--silver);padding:32px 0 56px;font-size:14px;color:#3b5878;background:var(--silver-soft)}
+footer ol{padding-left:20px;margin:8px 0}
+footer li{margin-bottom:6px}
+
+.step{border-left:2px solid var(--blue);padding:4px 0 4px 22px;margin:34px 0;position:relative}
+.step::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:600 12px/28px var(--mono);text-align:center}
+.step h3{margin:0 0 8px;font-size:15px}
+.kv{font:12px/1.6 var(--mono);color:#3b5878;margin:6px 0 12px}
+.kv b{color:var(--blue);letter-spacing:.1em;text-transform:uppercase}
+.back{display:inline-block;margin:22px 0 0;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="tag">Open Ashlar · how-to · working draft v0.1</div>
+<h1>HOW TO <b>BUILD IT</b></h1>
+<p class="lede">From an empty Dublin site to a stone frame, step by step, following how 15 Clerkenwell Close was actually built. Machines do the cutting. Humans do the thinking.</p>
+<div class="meta"><a href="index.html" style="color:inherit">← BACK TO OPEN ASHLAR</a> · 28 NOV 2026</div>
+</div></header>
+<main class="wrap">
+
+<section>
+<div class="callout"><span class="pill fact">Read this first</span> This follows the <b>Clerkenwell method</b>: stone posts and stone lintels, with a concrete frame carrying the floors. The sequence comes from the engineers' own project notes. I am not a structural engineer, and nothing here replaces one. Where I give numbers of my own, they are marked as drafts. The real block sizes and bolt positions of Clerkenwell are not published, so they are not here.</div>
+</section>
+
+<section>
+<h2><span class="n">THE TEAM</span>Who you need before you cut anything</h2>
+<table>
+<tr><th>Role</th><th>What they do</th><th>Clerkenwell had</th></tr>
+<tr><td>Architect</td><td>Grid, façade, ground floor, planning drawings</td><td>Groupwork</td></tr>
+<tr><td>Structural engineer who has done stone</td><td>Sizes every post, designs the connections, sets the build sequence</td><td>Webb Yates</td></tr>
+<tr><td>Stone fabricator and mason</td><td>Sources, tests, cuts, delivers and sets the stone</td><td>The Stonemasonry Company</td></tr>
+<tr><td>Fire consultant and building control</td><td>Signs off fire behaviour and compliance</td><td>Both on the project team</td></tr>
+<tr><td>Contractor, steel fabricator, crane</td><td>Concrete frame, steel beams and plates, lifting</td><td>J B Structures as contractor</td></tr>
+</table>
+</section>
+
+<section>
+<div class="step" data-n="1"><h3>1 · Site, planning and the drawings you can't change</h3>
+<p>Apply for planning with the stone frame drawn accurately. Clerkenwell's lesson is the planning fight: the council issued a second demolition order saying the built design differed from the approved one, and the architect only won on appeal in 2019. Whatever you show in planning is what you must build. Show the raw stone face and the real joints, not a tidy sketch.</p>
+<div class="kv"><b>Output</b> planning permission that describes the stone as it will really look</div></div>
+
+<div class="step" data-n="2"><h3>2 · Design every post for its own load</h3>
+<p>Webb Yates sized each Clerkenwell column for the specific load it carries, to keep the stone small and the labour low. That's the opposite of one oversized standard block everywhere. In Ireland the design framework is Eurocode 6 (I.S. EN 1996-1-1 with its Irish National Annex), supported by the national recommendations document S.R. 325, and the stone itself is specified to EN 771-6 for natural stone masonry units. Eurocodes have been referenced in the Irish Building Regulations guidance since 2013.</p>
+<div class="kv"><b>Who</b> structural engineer · <b>Output</b> load table: one line per post, with its size</div></div>
+
+<div class="step" data-n="3"><h3>3 · Choose the stone, then test it</h3>
+<p>Pick a limestone with the right strength and a source you can get delivered. Clerkenwell used limestone from Normandy. Pierre Bidaud has said structural stone from Portugal is the cheapest in Europe with good lead times. Whether an Irish quarry can supply structural blocks is something to find out early, because it decides your transport carbon and your lead time. Test the stone you will actually use: crush and bending strength, absorption, and the type testing that EN 771-6 requires. Never design from a catalogue number.</p>
+<div class="kv"><b>Output</b> test certificates for the real blocks</div></div>
+
+<div class="step" data-n="4"><h3>4 · Draw the grid and write the stone schedule</h3>
+<p>Every block gets a code, a length and a position. At Clerkenwell the blocks are dimensioned only at their ends, so the faces keep their quarry texture. That is why machine cutting works: the machine only has to be exact where it matters. The schedule is the document the quarry, the saw operator and the crane driver all work from.</p>
+<p><b>Worked example (my draft numbers from the Open Ashlar module):</b> a five-bay, four-storey front façade with 400 × 400 × 3,000 mm posts.</p>
+<table>
+<tr><th>Item</th><th class="num">Quantity</th></tr>
+<tr><td>Posts (6 per line × 4 storeys)</td><td class="num">24</td></tr>
+<tr><td>Stone volume</td><td class="num">11.5 m³</td></tr>
+<tr><td>Stone weight at about 2.4 t/m³</td><td class="num">27.6 t</td></tr>
+<tr><td>Single lift (one post)</td><td class="num">about 1.15 t</td></tr>
+<tr><td>Dowel sockets to bore (head and foot)</td><td class="num">48</td></tr>
+<tr><td>Steel beams (5 bays × 4 levels)</td><td class="num">20</td></tr>
+</table>
+<div class="kv"><b>Output</b> coded stone schedule, with end-cut and socket positions</div></div>
+
+<div class="step" data-n="5"><h3>5 · Cut it: quarry, saw, bore</h3>
+<p>At the quarry, large blocks are freed from the rock using diamond wire or belt saws, then moved to the mill. Wire saws are now used by most stone producers to cut a smoother surface, reduce finishing and subdivide large blocks for transport. At the mill, a CNC machine saws the blocks to length and bores the fixing pockets to tolerance. Leave the faces as split. Webb Yates describes the Clerkenwell finish as stone left largely as cut from the quarry, split along the bedding planes, with lightly worked smooth edges for contrast.</p>
+<div class="kv"><b>Machines</b> diamond wire saw · CNC bridge or 5-axis saw · <b>Output</b> numbered blocks, ready to pack</div></div>
+
+<div class="step" data-n="6"><h3>6 · Build the concrete frame first</h3>
+<p>This is the part most people get wrong. At Clerkenwell the engineers developed a construction sequence so the concrete frame was fully built on props <i>before</i> the load-bearing stone façade went in. Stone goes in second and is connected to a frame that already stands. (One magazine profile describes the props differently, so confirm the exact prop strategy with the engineer of record.)</p>
+<div class="kv"><b>Output</b> finished concrete frame, with cast-in or drilled fixings positioned for the stone</div></div>
+
+<div class="step" data-n="7"><h3>7 · Lift and set the stone</h3>
+<p>Blocks arrive in sequence and are lifted by crane straight to their place, with workers guiding them from scaffold platforms. Each post sits on its bearing plate on a shim bed, is plumbed, and is locked with the dowel. Check level and plumb on every course before the next one goes on. A block set wrongly is hard to fix once the one above it is down.</p>
+<div class="kv"><b>Who</b> mason crew + crane operator + engineer on site for the first lifts</div></div>
+
+<div class="step" data-n="8"><h3>8 · Connect the floors</h3>
+<p>Clerkenwell's drawings show the connection: galvanised steel beams with end plates, a steel strap bolted to the stone lintel with countersunk galvanised bolts, and a plate welded to the back of the floor-slab beam. The steel is painted black and sits behind and between the stone. Open Ashlar changes this by letting steel lintels carry the floor, but the Clerkenwell detail is the proven one.</p>
+<div class="kv"><b>Output</b> connection log: every bolt torqued and signed off</div></div>
+
+<div class="step" data-n="9"><h3>9 · Stairs and core</h3>
+<p>Clerkenwell keeps its lifts and stairs in a reinforced-concrete core, so the stone frame doesn't have to do everything. For a building people actually live in, use the stair module from the main page: 1.3 m flights, 0.2 m well and a 2.1 m half-landing. A sofa gets through that.</p></div>
+
+<div class="step" data-n="10"><h3>10 · Fire, certification and handover</h3>
+<p>Stone is inherently fire resistant, which is one of its selling points against timber. You still need a fire consultant and building control sign-off, and in Ireland you should check how the Building Control (Amendment) Regulations certification process applies to your project. I haven't verified the details, so ask your architect or certifier.</p>
+<div class="kv"><b>Output</b> certificates, as-built stone schedule, maintenance notes</div></div>
+</section>
+
+<section>
+<h2><span class="n">PROGRAMME &amp; COST</span>What it took at Clerkenwell</h2>
+<p>Start on site was June 2016 and completion November 2017, so about 17 months. The gross internal floor area was around 2,045 m², and the construction cost was reported as £4.6 million, about £2,250 per m². That's a London 2017 figure for one particular building, so don't use it as a Dublin price. Use it to check you're in a sensible range once you have a real quote.</p>
+</section>
+
+<section>
+<h2><span class="n">WHO TO CALL</span>Starting list</h2>
+<table>
+<tr><th>Who</th><th>Why</th></tr>
+<tr><td>The Stonemasonry Company (Rutland, UK)</td><td>Cut the Clerkenwell stone and runs structural stone projects</td></tr>
+<tr><td>Webb Yates Engineers</td><td>Engineered Clerkenwell and other structural stone buildings</td></tr>
+<tr><td>The Stone Collective members: Albion Stone, Hutton, Lundhs</td><td>Suppliers aligned with the structural-stone push</td></tr>
+<tr><td>Irish quarries and masons</td><td>To find, since local supply would cut transport carbon</td></tr>
+</table>
+<p>The ask to Groupwork and The Stonemasonry Company is simple: could you share the stone schedule and connection details for Clerkenwell? Amin Taha has said he wants this approach copied.</p>
+<p><a class="back" href="index.html">← Back to Open Ashlar</a></p>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Sources</b><ol>
+<li>Webb Yates, <a href="https://webbyates.com/projects/15-clerkenwell-close/">15 Clerkenwell Close</a> (construction sequence, column design, stone finish)</li>
+<li>Architects' Journal, <a href="https://www.architectsjournal.co.uk/buildings/heralding-the-new-stone-age-amin-tahas-15-clerkenwell-close">Heralding the new stone age</a> (programme, cost)</li>
+<li>Lampoon, <a href="https://www.lampoonmagazine.com/article/2022/09/15/steve-webb-yates-engineers-stone/">Webb Yates, building with stone</a></li>
+<li>RIBA Journal, <a href="https://ribaj.com/intelligence/pierre-bidaud-bio-based">Pierre Bidaud on democratising stone</a></li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/15_Clerkenwell_Close">15 Clerkenwell Close</a> (planning history)</li>
+<li>NSAI, <a href="https://shop.standards.ie/en-ie/standards/i-s-en-1996-1-1-2005-856692_saig_nsai_nsai_2037979">I.S. EN 1996-1-1</a>; <a href="https://shop.standards.ie/en-ie/standards/en-771-6-2011-a1-2015-331274_saig_cen_cen_761860">EN 771-6</a>; <a href="https://www.nsai.ie/about/news/nsai-announces-launch-of-public-consultation-for-the-systematic-review-of-s.r-3252013-a22018/">S.R. 325</a></li>
+<li>Engineers Ireland, <a href="https://www.engineersireland.ie/Engineers-Journal/News/engineers-urged-to-contribute-to-eurocodes-review">Eurocodes in Ireland</a></li>
+<li>Building, <a href="https://www.building.co.uk/buildings/could-2026-be-the-start-of-a-new-stone-age/5140085.article">Could 2026 be the start of a new stone age?</a> (fire resistance)</li>
+<li>JoVE, <a href="https://www.jove.com/v/16771">Quarrying and cutting stone</a>; <i>Masonry Design and Detailing</i> (wire saws)</li>
+<li>Groupwork connection detail drawing (see main page)</li>
+</ol><p class="small">Working draft. Not engineering advice. CC BY-SA 4.0.</p></div></footer>
+</body></html>
