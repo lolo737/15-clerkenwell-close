@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPEN ASHLAR — a standard stone frame</title>
+<meta name="description" content="Stone posts, steel lintels, concrete floors and a stair a sofa can survive. A working-draft open standard for building with worked limestone.">
+<style>
+:root{
+  --sky:#a9d4f5; --sky-soft:#e6f3fd; --blue:#1f5a9e; --ink:#0c2a4d;
+  --silver:#c4ccd6; --silver-soft:#eef1f5; --white:#ffffff; --grid:rgba(31,90,158,.07);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--sans);background:var(--white);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-soft) 70%,rgba(255,255,255,0) 100%);padding:72px 0 64px;border-bottom:1px solid var(--silver)}
+.tag{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+h1{font-weight:200;font-size:clamp(40px,8vw,84px);letter-spacing:.06em;line-height:1;margin:18px 0 20px}
+h1 b{font-weight:600}
+.lede{font-size:20px;max-width:640px;color:var(--ink);margin:0}
+.meta{margin-top:28px;font:12px var(--mono);color:var(--blue);letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--silver)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+section{padding:56px 0 8px}
+h2{font-weight:300;font-size:30px;letter-spacing:.02em;margin:0 0 6px}
+h2 .n{font:12px var(--mono);color:var(--blue);letter-spacing:.2em;display:block;margin-bottom:8px}
+h3{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:32px 0 8px}
+p{margin:0 0 16px}
+.small{font-size:14px;color:#3b5878}
+.box{border:1px solid var(--blue);background:rgba(255,255,255,.9);padding:22px 24px;margin:28px 0;position:relative}
+.box::before{content:attr(data-label);position:absolute;top:-9px;left:16px;background:var(--white);padding:0 8px;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.box ol{margin:8px 0 14px;padding-left:22px}
+.box li{margin-bottom:8px}
+.energy{background:var(--sky-soft);border-left:3px solid var(--blue);padding:14px 18px;margin:14px 0 0;font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-size:15px;background:rgba(255,255,255,.9)}
+th,td{border-bottom:1px solid var(--silver);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue)}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.pill{display:inline-block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--silver);margin-right:6px}
+.pill.fact{border-color:var(--blue);color:var(--blue)}
+.pill.opinion{background:var(--silver-soft)}
+.pill.spec{background:var(--blue);color:#fff;border-color:var(--blue)}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--white);border:1px solid var(--silver)}
+figcaption{font:12px/1.5 var(--mono);color:#3b5878;margin-top:8px;letter-spacing:.04em}
+.slot{border:1px dashed var(--blue);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:12px/1.6 var(--mono);letter-spacing:.08em;color:var(--blue);background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(31,90,158,.06) 11px 12px)}
+figure img{width:100%;display:block;border:1px solid var(--silver)}
+figure.has .slot{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr} td.num,th.num{white-space:normal} table{font-size:14px} th,td{padding:8px 6px}}
+.callout{background:var(--silver-soft);border-left:3px solid var(--silver);padding:14px 18px;margin:20px 0;font-size:15.5px}
+code,.mono{font-family:var(--mono);font-size:.9em}
+
+.collage{max-width:1100px;margin:36px auto 0;padding:0 24px}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;grid-auto-flow:dense;gap:6px}
+.mosaic a{position:relative;display:block;overflow:hidden;border:1px solid var(--silver);background:var(--silver-soft)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) contrast(1.03);transition:filter .3s}
+.mosaic a::after{content:"";position:absolute;inset:0;background:var(--sky);mix-blend-mode:multiply;opacity:.28;transition:opacity .3s;pointer-events:none}
+.mosaic a:hover img{filter:none}.mosaic a:hover::after{opacity:0}
+.mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}.mosaic .h3{grid-row:span 3}.mosaic .h4{grid-row:span 4}
+.collage figcaption{margin-top:10px}
+figure.narrow{max-width:560px}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaic .w2{grid-column:span 2}.mosaic .h3,.mosaic .h4{grid-row:span 2}}
+footer{margin-top:72px;border-top:1px solid var(--silver);padding:32px 0 56px;font-size:14px;color:#3b5878;background:var(--silver-soft)}
+footer ol{padding-left:20px;margin:8px 0}
+footer li{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Open standard · working draft v0.1</div>
+    <h1>OPEN <b>ASHLAR</b></h1>
+    <p class="lede">A standard stone frame you can actually build with. Worked limestone posts, steel lintels, concrete floors, and a stair that a two-and-a-half-metre sofa can survive.</p>
+    <div class="meta">28 NOV 2026 · BLUE / SILVER / WHITE · NOT FOR CONSTRUCTION UNTIL A CHARTERED ENGINEER SAYS SO</div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#building">01 Building</a><a href="#box">02 Rock to concrete</a><a href="#numbers">03 Numbers</a>
+  <a href="#system">04 System</a><a href="#stairs">05 Stairs</a><a href="#machines">06 Machines</a>
+  <a href="#open">07 Open source</a><a href="#society">08 Society</a>
+</div></nav>
+
+<div class="collage"><div class="mosaic">
+  <a class="w2 h4" href="img/01-clerkenwell.jpg"><img src="img/01-clerkenwell.jpg" alt="15 Clerkenwell Close from the street" loading="lazy"></a>
+  <a class="w2 h2" href="img/corner-gold.jpg"><img src="img/corner-gold.jpg" alt="Corner of the stone frame in evening light" loading="lazy"></a>
+  <a class="w2 h2" href="img/facade-close.jpg"><img src="img/facade-close.jpg" alt="Façade close-up, raw limestone posts and lintels" loading="lazy"></a>
+  <a class="h2" href="img/ground-floor.jpg"><img src="img/ground-floor.jpg" alt="Ground floor stone with carved capital" loading="lazy"></a>
+  <a class="h2" href="img/steel-stair.jpg"><img src="img/steel-stair.jpg" alt="Steel stair inside the building" loading="lazy"></a>
+  <a class="w2" href="img/quarry-blocks.jpg"><img src="img/quarry-blocks.jpg" alt="Limestone blocks at the quarry" loading="lazy"></a>
+  <a href="img/ammonite.jpg"><img src="img/ammonite.jpg" alt="Ammonite fossil in the stone" loading="lazy"></a>
+  <a href="img/quarry-face.jpg"><img src="img/quarry-face.jpg" alt="Quarry face with vertical cut lines" loading="lazy"></a>
+</div>
+<p class="small" style="font:12px/1.5 var(--mono);margin-top:10px">Collage · click any tile for full size · photographs of 15 Clerkenwell Close by Timothy Soar / GROUPWORK + Amin Taha Architects (via ArchDaily). Other images: sources to be confirmed.</p></div>
+
+<main class="wrap">
+
+<section id="building">
+  <h2><span class="n">01</span>The building that started this</h2>
+  <p>15 Clerkenwell Close, London, completed 2017. Architect Amin Taha's practice Groupwork, engineers Webb Yates, and stonemason Pierre Bidaud of The Stonemasonry Company. The primary structure is a load-bearing limestone frame on the outside of the building: posts and lintels in rough quarry-finished stone, fossils and ammonites left visible. Floors and interiors hang off it. Blocks are only dimensioned at the ends, so the faces stay raw.</p>
+  <p>It is a real building with a real award, and it also nearly got demolished by its local council over planning, not structure. The demolition order was lifted in 2019 when the architect won his appeal.</p>
+  <div class="callout"><span class="pill fact">Fact check</span> It is not stone all the way down. There is a reinforced-concrete core for the lifts and stairs, and steel and concrete carry the floors. Stone does the frame.<br><br><b>Correction to an earlier draft of this page:</b> Groupwork's own connection drawing (Ref. below, Section 04) labels <i>limestone</i> lintels as well as limestone columns. The steel is a galvanised 356 × 171 × 45 universal beam hung from the stone with end plates and a 150 mm strap, and that steel carries the floors. So Clerkenwell does not use steel lintels. Open Ashlar does, on purpose, and Section 04 explains the trade-off.</div>
+  <figure id="f1"><img src="img/01-clerkenwell.jpg" alt="15 Clerkenwell Close" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><div class="slot">IMAGE 01 · 15 CLERKENWELL CLOSE<br>drop file in /img/01-clerkenwell.jpg</div><figcaption>Fig. 1 — 15 Clerkenwell Close. Photograph: Timothy Soar / GROUPWORK + Amin Taha Architects.</figcaption></figure>
+  <div class="grid2">
+    <figure><img src="img/elevation.jpg" alt="General arrangement elevation" loading="lazy"><figcaption>Fig. 1a — General arrangement elevation. The grid is the whole idea: post, lintel, post, lintel.</figcaption></figure>
+    <figure><img src="img/ammonite.jpg" alt="Ammonite fossil in the limestone" loading="lazy"><figcaption>Fig. 1b — An ammonite in the stone. Left in, not ground off.</figcaption></figure>
+  </div>
+</section>
+
+<section id="box">
+  <h2><span class="n">02</span>From rock to concrete</h2>
+  <p>The video's point: take limestone at around 15,000 psi, wreck it, cook it, and end up with something weaker. Here is what the cooking actually involves, in the little box.</p>
+
+  <div class="box" data-label="Process · energy">
+    <ol>
+      <li><b>Quarry and crush.</b> Limestone (calcium carbonate, CaCO<sub>3</sub>) is blasted, crushed and blended with clay or shale and a little sand into a fine raw meal.</li>
+      <li><b>Preheat and calcine.</b> Hot kiln gases pre-heat the meal in a tower. At roughly 900 °C the limestone breaks down: <span class="mono">CaCO<sub>3</sub> → CaO + CO<sub>2</sub></span>. By mass, 100 parts limestone become 56 parts lime and 44 parts CO<sub>2</sub>. That CO<sub>2</sub> is chemistry, not inefficiency, so cleaner fuel cannot remove it.</li>
+      <li><b>Fire the kiln.</b> A rotary kiln, tens of metres long and tilted slightly, runs at 1,400–1,500 °C. The lime fuses with the clay minerals into hard grey nodules called clinker.</li>
+      <li><b>Cool and grind.</b> Clinker is cooled, then ground with about 5% gypsum (and in Europe often other additions) into cement powder.</li>
+      <li><b>Make concrete.</b> Cement is only about 10–15% of a concrete mix by mass. The rest is aggregate (frequently crushed limestone, ironically), water and admixtures. The cement is the part carrying most of the carbon.</li>
+    </ol>
+    <div class="energy">
+      <b>Energy, order of magnitude.</b> A standard textbook plant uses about <b>3.4 GJ of fuel per tonne of clinker</b> (≈ 950 kWh) plus roughly 0.27 GJ of electricity per tonne of clinker and 0.36 GJ per tonne of cement for grinding. At a 90% clinker ratio that is about <b>3.7 GJ ≈ 1 MWh per tonne of cement</b>. A mix with 300–350 kg of cement per m³ therefore carries roughly <b>300–360 kWh of cement energy in every cubic metre of concrete</b>, before any steel, pumping or transport. <span class="small">(The 1 MWh and per-m³ figures are my arithmetic from those inputs; real plants vary.)</span><br>
+      <b>Carbon:</b> world-average cement is about 673 kg CO<sub>2</sub> per tonne; 53% of that is the calcination chemistry and 35% is kiln fuel.
+    </div>
+  </div>
+
+  <p>Stone's side of the ledger is quarrying, wire-sawing, transport and lifting. One study of Scottish sandstone puts it near 62 kg CO<sub>2</sub>e per tonne, but transport swings real projects from a few kg to well over 1,000 kg per tonne. Concrete mixes sit roughly in the 100–180 kg per tonne range. So per tonne the gap is a factor of two or three, not twenty. The big savings in the headline claims come from comparing a whole frame against steel and reinforced concrete, not from a magic property of rock. Where the stone comes from matters a lot.</p>
+  <figure><div class="slot">IMAGE 02 · ROTARY KILN / CEMENT PLANT<br>optional · /img/02-kiln.jpg</div><figcaption>Fig. 2 — Rotary kiln. Add your own image.</figcaption></figure>
+</section>
+
+<section id="numbers">
+  <h2><span class="n">03</span>The numbers, corrected</h2>
+  <p>Two of the figures in circulation need a tweak. Neither wrecks the argument, but one of them is the weakest bit of it.</p>
+  <table>
+    <tr><th>Claim</th><th>Verdict</th><th>Detail</th></tr>
+    <tr><td>Limestone = 15,000 psi</td><td>Right for dense stone, wrong as a blanket number</td><td>Limestone ranges from about 1,800 to 28,000 psi. ASTM C568 sets minimums of 1,800 / 4,000 / 8,000 psi for low-, medium- and high-density classes. Indiana limestone is rated at 4,000 psi minimum. 15,000 means "good dense stone", and you have to test the actual block.</td></tr>
+    <tr><td>Concrete = 9,000 psi</td><td>Too high for ordinary concrete</td><td>The video says 4,000 psi, which is a normal structural grade. 40 MPa (about 5,800 psi) is typical for decent structural concrete. 9,000 psi is high-strength mix territory, and specialist mixes go well beyond it. Concrete strength is chosen by the engineer, not fixed by nature.</td></tr>
+    <tr><td>"Stronger material → inferior product"</td><td>Misleading</td><td>Crushing strength is rarely what governs a building. A column of stone 100 ft tall loads its base with only about 110 psi from its own weight. What governs is tension, bending and connections. Stone is weak in tension (Indiana limestone's modulus of rupture is about 700 psi), and concrete is cast with steel precisely for that.</td></tr>
+  </table>
+  <div class="callout"><span class="pill fact">Why steel lintels</span> That last row is the engineering reason to use steel for the lintels. Stone posts are brilliant in compression. Long stone beams carry the same bending risk as any long beam, and stone cracks rather than bends. Steel handles it and keeps the stone slim.</div>
+
+  <h3>Cost and carbon claims on the real building</h3>
+  <table>
+    <tr><th>Claim</th><th>Who said it</th></tr>
+    <tr><td>About 95% less embodied carbon with quarry-finished stone (92% after shipping from France)</td><td>RIBA, repeating Groupwork figures</td></tr>
+    <tr><td>80% less than concrete, 95% less than steel</td><td>Open City film</td></tr>
+    <tr><td>55% less than reinforced concrete, 80% less than steel with stone cladding (for the sister building on Finchley Road)</td><td>Groupwork</td></tr>
+    <tr><td>98% less than a steel frame with cladding</td><td>Amin Taha, Yale interview</td></tr>
+    <tr><td>A concrete load-bearing façade would have cost 25% more</td><td>Amin Taha</td></tr>
+  </table>
+  <p>Read that as a range of 55–98% depending on what you compare against, with every number coming from the design team or its consultants. Still a big saving, and probably real. Just not a settled, independently audited figure yet.</p>
+</section>
+
+<section id="system">
+  <h2><span class="n">04</span>The system: posts, lintels, floors</h2>
+  <p>The idea is a kit of parts, like WikiHouse but for stone. One standard post, one standard head connection, one set of steel lintels, one floor build-up. Any stonemason, any steel fabricator and any concrete contractor can work to the same interface without having met.</p>
+  <figure class="narrow"><img src="img/detail-connection.jpg" alt="Isometric cutaway of the stone connection detail at 15 Clerkenwell Close" loading="lazy"><figcaption>Ref. — Groupwork's stone connection detail, isometric cutaway: limestone lintel and column, galvanised 356 × 171 × 45 UB with 10 mm end plates, 150 mm galvanised strap with countersunk bolts, 20 mm plate welded to the floor-slab UB.</figcaption></figure>
+  <div class="callout"><span class="pill fact">Clerkenwell vs Open Ashlar</span> Clerkenwell uses stone for posts <i>and</i> lintels and hangs the floors off steel beams bolted to the stone. Open Ashlar uses stone for posts only and lets steel lintels carry the floor. The upside: shorter, simpler stone (just posts), no stone in bending, and standard steel suppliers. The downside is more steel than Clerkenwell, so its carbon number will be worse than the headline claims. Do a proper life-cycle assessment before quoting any percentage.</div>
+  <figure>
+    <svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elevation of one bay: stone posts, steel lintels, concrete floors">
+<rect width="900" height="440" fill="#fff"/>
+<line x1="40" y1="385" x2="860" y2="385" stroke="#0c2a4d" stroke-width="1.5"/>
+<line x1="40" y1="385" x2="32" y2="394" stroke="#c4ccd6"/>
+<line x1="54" y1="385" x2="46" y2="394" stroke="#c4ccd6"/>
+<line x1="68" y1="385" x2="60" y2="394" stroke="#c4ccd6"/>
+<line x1="82" y1="385" x2="74" y2="394" stroke="#c4ccd6"/>
+<line x1="96" y1="385" x2="88" y2="394" stroke="#c4ccd6"/>
+<line x1="110" y1="385" x2="102" y2="394" stroke="#c4ccd6"/>
+<line x1="124" y1="385" x2="116" y2="394" stroke="#c4ccd6"/>
+<line x1="138" y1="385" x2="130" y2="394" stroke="#c4ccd6"/>
+<line x1="152" y1="385" x2="144" y2="394" stroke="#c4ccd6"/>
+<line x1="166" y1="385" x2="158" y2="394" stroke="#c4ccd6"/>
+<line x1="180" y1="385" x2="172" y2="394" stroke="#c4ccd6"/>
+<line x1="194" y1="385" x2="186" y2="394" stroke="#c4ccd6"/>
+<line x1="208" y1="385" x2="200" y2="394" stroke="#c4ccd6"/>
+<line x1="222" y1="385" x2="214" y2="394" stroke="#c4ccd6"/>
+<line x1="236" y1="385" x2="228" y2="394" stroke="#c4ccd6"/>
+<line x1="250" y1="385" x2="242" y2="394" stroke="#c4ccd6"/>
+<line x1="264" y1="385" x2="256" y2="394" stroke="#c4ccd6"/>
+<line x1="278" y1="385" x2="270" y2="394" stroke="#c4ccd6"/>
+<line x1="292" y1="385" x2="284" y2="394" stroke="#c4ccd6"/>
+<line x1="306" y1="385" x2="298" y2="394" stroke="#c4ccd6"/>
+<line x1="320" y1="385" x2="312" y2="394" stroke="#c4ccd6"/>
+<line x1="334" y1="385" x2="326" y2="394" stroke="#c4ccd6"/>
+<line x1="348" y1="385" x2="340" y2="394" stroke="#c4ccd6"/>
+<line x1="362" y1="385" x2="354" y2="394" stroke="#c4ccd6"/>
+<line x1="376" y1="385" x2="368" y2="394" stroke="#c4ccd6"/>
+<line x1="390" y1="385" x2="382" y2="394" stroke="#c4ccd6"/>
+<line x1="404" y1="385" x2="396" y2="394" stroke="#c4ccd6"/>
+<line x1="418" y1="385" x2="410" y2="394" stroke="#c4ccd6"/>
+<line x1="432" y1="385" x2="424" y2="394" stroke="#c4ccd6"/>
+<line x1="446" y1="385" x2="438" y2="394" stroke="#c4ccd6"/>
+<line x1="460" y1="385" x2="452" y2="394" stroke="#c4ccd6"/>
+<line x1="474" y1="385" x2="466" y2="394" stroke="#c4ccd6"/>
+<line x1="488" y1="385" x2="480" y2="394" stroke="#c4ccd6"/>
+<line x1="502" y1="385" x2="494" y2="394" stroke="#c4ccd6"/>
+<line x1="516" y1="385" x2="508" y2="394" stroke="#c4ccd6"/>
+<line x1="530" y1="385" x2="522" y2="394" stroke="#c4ccd6"/>
+<line x1="544" y1="385" x2="536" y2="394" stroke="#c4ccd6"/>
+<line x1="558" y1="385" x2="550" y2="394" stroke="#c4ccd6"/>
+<line x1="572" y1="385" x2="564" y2="394" stroke="#c4ccd6"/>
+<line x1="586" y1="385" x2="578" y2="394" stroke="#c4ccd6"/>
+<line x1="600" y1="385" x2="592" y2="394" stroke="#c4ccd6"/>
+<line x1="614" y1="385" x2="606" y2="394" stroke="#c4ccd6"/>
+<line x1="628" y1="385" x2="620" y2="394" stroke="#c4ccd6"/>
+<line x1="642" y1="385" x2="634" y2="394" stroke="#c4ccd6"/>
+<line x1="656" y1="385" x2="648" y2="394" stroke="#c4ccd6"/>
+<line x1="670" y1="385" x2="662" y2="394" stroke="#c4ccd6"/>
+<line x1="684" y1="385" x2="676" y2="394" stroke="#c4ccd6"/>
+<line x1="698" y1="385" x2="690" y2="394" stroke="#c4ccd6"/>
+<line x1="712" y1="385" x2="704" y2="394" stroke="#c4ccd6"/>
+<line x1="726" y1="385" x2="718" y2="394" stroke="#c4ccd6"/>
+<line x1="740" y1="385" x2="732" y2="394" stroke="#c4ccd6"/>
+<line x1="754" y1="385" x2="746" y2="394" stroke="#c4ccd6"/>
+<line x1="768" y1="385" x2="760" y2="394" stroke="#c4ccd6"/>
+<line x1="782" y1="385" x2="774" y2="394" stroke="#c4ccd6"/>
+<line x1="796" y1="385" x2="788" y2="394" stroke="#c4ccd6"/>
+<line x1="810" y1="385" x2="802" y2="394" stroke="#c4ccd6"/>
+<line x1="824" y1="385" x2="816" y2="394" stroke="#c4ccd6"/>
+<line x1="838" y1="385" x2="830" y2="394" stroke="#c4ccd6"/>
+<line x1="852" y1="385" x2="844" y2="394" stroke="#c4ccd6"/>
+<rect x="243.0" y="241" width="34" height="144" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<path d="M249.0 275 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M249.0 309 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M249.0 343 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<rect x="235.0" y="235" width="50" height="6" fill="#c4ccd6" stroke="#0c2a4d" stroke-width="1"/>
+<rect x="623.0" y="241" width="34" height="144" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<path d="M629.0 275 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M629.0 309 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M629.0 343 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<rect x="615.0" y="235" width="50" height="6" fill="#c4ccd6" stroke="#0c2a4d" stroke-width="1"/>
+<rect x="285.0" y="217" width="330" height="16" fill="#eef1f5" stroke="#0c2a4d" stroke-width="1.2"/>
+<line x1="285.0" y1="225" x2="615.0" y2="225" stroke="#0c2a4d" stroke-width=".8"/>
+<rect x="235.0" y="203" width="430" height="14" fill="#a9d4f5" stroke="#1f5a9e" stroke-width="1"/>
+<rect x="243.0" y="91" width="34" height="144" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<path d="M249.0 125 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M249.0 159 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M249.0 193 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<rect x="235.0" y="85" width="50" height="6" fill="#c4ccd6" stroke="#0c2a4d" stroke-width="1"/>
+<rect x="623.0" y="91" width="34" height="144" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<path d="M629.0 125 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M629.0 159 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<path d="M629.0 193 l8 -4 l8 4" fill="none" stroke="#a9d4f5" stroke-width="1"/>
+<rect x="615.0" y="85" width="50" height="6" fill="#c4ccd6" stroke="#0c2a4d" stroke-width="1"/>
+<rect x="285.0" y="67" width="330" height="16" fill="#eef1f5" stroke="#0c2a4d" stroke-width="1.2"/>
+<line x1="285.0" y1="75" x2="615.0" y2="75" stroke="#0c2a4d" stroke-width=".8"/>
+<rect x="235.0" y="53" width="430" height="14" fill="#a9d4f5" stroke="#1f5a9e" stroke-width="1"/>
+<line x1="243.0" y1="325" x2="190" y2="325" stroke="#1f5a9e" stroke-width=".8"/>
+<text x="182" y="329" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" text-anchor="end" fill="#1f5a9e" font-weight="700" letter-spacing=".06em">A  stone post</text>
+<line x1="665.0" y1="210" x2="700" y2="210" stroke="#1f5a9e" stroke-width=".8"/>
+<text x="708" y="214" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" text-anchor="start" fill="#1f5a9e" font-weight="700" letter-spacing=".06em">C  concrete slab</text>
+<line x1="665.0" y1="236" x2="700" y2="236" stroke="#0c2a4d" stroke-width=".8"/>
+<text x="708" y="240" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" text-anchor="start" fill="#0c2a4d" font-weight="700" letter-spacing=".06em">D  plate + dowel</text>
+<text x="450.0" y="259" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" text-anchor="middle" fill="#0c2a4d" font-weight="700" letter-spacing=".06em">B  steel lintel (I-section)</text>
+<line x1="260" y1="413" x2="640" y2="413" stroke="#0c2a4d" stroke-width=".8"/>
+<line x1="260" y1="407" x2="260" y2="419" stroke="#0c2a4d"/><line x1="640" y1="407" x2="640" y2="419" stroke="#0c2a4d"/>
+<text x="450.0" y="433" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="middle" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">4,800 mm bay (centres)</text>
+<line x1="860" y1="385" x2="860" y2="235" stroke="#0c2a4d" stroke-width=".8"/>
+<line x1="854" y1="385" x2="866" y2="385" stroke="#0c2a4d"/><line x1="854" y1="235" x2="866" y2="235" stroke="#0c2a4d"/>
+<text transform="translate(852,310) rotate(-90)" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="middle" fill="#0c2a4d" letter-spacing=".06em">3,000 mm storey</text>
+</svg>
+    <figcaption>Fig. 3 — One bay, two storeys. Schematic elevation, not to scale for detail.</figcaption>
+  </figure>
+
+  <h3>Draft interface · OA-01</h3>
+  <table>
+    <tr><th>Item</th><th>Draft value</th><th>Why</th></tr>
+    <tr><td>Planning module</td><td class="num">600 mm</td><td>Same idea as WikiHouse's grid; everything lands on it</td></tr>
+    <tr><td>Bay</td><td class="num">4,800 × 4,800 mm</td><td>Comfortable steel lintel span and a sensible flat-slab bay</td></tr>
+    <tr><td>Storey height</td><td class="num">3,000 mm floor to floor</td><td>One stone post per storey, about 1.15 t, craneable</td></tr>
+    <tr><td>Post section</td><td class="num">400 × 400 mm</td><td>Square, so it works on both axes and corners</td></tr>
+    <tr><td>Head and foot</td><td class="num">Ø32 mm stainless dowel socket, 100 mm deep, centred</td><td>Locates post to post through the bearing plate</td></tr>
+    <tr><td>Bearing plate</td><td class="num">360 × 360 × 12 mm steel</td><td>Spreads the lintel reaction, sits on a mortar or shim bed</td></tr>
+    <tr><td>Lintels</td><td class="num">Steel I-section, sized per project</td><td>Bearing on the plate on both axes, floors on top</td></tr>
+    <tr><td>Floors</td><td class="num">Concrete slab, 200 mm typical</td><td>Cheap, quick, good acoustics, any contractor</td></tr>
+    <tr><td>Tolerance</td><td class="num">±2 mm on socket position</td><td>Machine-cut stone makes this easy; hand-cut doesn't</td></tr>
+  </table>
+  <figure>
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Post head plan and dowel section">
+<rect width="760" height="300" fill="#fff"/>
+<rect x="110" y="70" width="160" height="160" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<rect x="118" y="78" width="144" height="144" fill="none" stroke="#0c2a4d" stroke-width="1.2" stroke-dasharray="5 3"/>
+<circle cx="190" cy="150" r="13" fill="#fff" stroke="#0c2a4d" stroke-width="1.5"/>
+<line x1="168" y1="150" x2="212" y2="150" stroke="#1f5a9e" stroke-width=".8"/><line x1="190" y1="128" x2="190" y2="172" stroke="#1f5a9e" stroke-width=".8"/>
+<text x="190" y="52" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="middle" fill="#1f5a9e" font-weight="700" letter-spacing=".06em">POST HEAD · PLAN</text>
+<text x="280" y="94" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="start" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">400 × 400</text>
+<text x="280" y="240" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="start" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">plate 360 × 360</text>
+<text x="214" y="154" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="start" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">Ø32</text>
+<text x="520" y="38" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="middle" fill="#1f5a9e" font-weight="700" letter-spacing=".06em">DOWEL JOINT · SECTION</text>
+<rect x="470" y="52" width="100" height="92" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<rect x="462" y="144" width="116" height="10" fill="#c4ccd6" stroke="#0c2a4d"/>
+<rect x="470" y="154" width="100" height="92" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<rect x="512" y="104" width="16" height="100" fill="#0c2a4d" opacity=".85"/>
+<line x1="512" y1="104" x2="512" y2="204" stroke="#fff" stroke-width=".6"/>
+<text x="586" y="100" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="start" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">post above</text>
+<text x="586" y="152" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="start" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">bearing plate 12 mm</text>
+<text x="586" y="214" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="start" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">post below</text>
+<text x="450" y="130" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="end" fill="#0c2a4d" font-weight="700" letter-spacing=".06em">dowel</text>
+<text x="450" y="144" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="end" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">100 mm each side</text>
+<text x="380.0" y="286" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#1f5a9e" letter-spacing=".18em">SCHEMATIC · NOT FOR CONSTRUCTION</text>
+</svg>
+    <figcaption>Fig. 4 — Post head (plan) and dowel joint (section). Schematic.</figcaption>
+  </figure>
+
+  <h3>Does 15,000 psi even matter? A back-of-envelope</h3>
+  <p>Seven levels (six floors plus roof) on a 4.8 × 4.8 m bay at about 11.5 kN/m² factored, plus the posts' own weight, is roughly <b>1,960 kN</b> on a ground-floor post. On a 400 × 400 mm section that is about <b>12 MPa, or 1,780 psi</b>. That is around 12% of a 15,000 psi stone and about 45% of the 4,000 psi minimum for a medium-density limestone. So the frame is fine on crushing, and the real design work sits in the connections, lintel bearing, slenderness and stability. <span class="pill spec">Illustrative only</span> This ignores wind, eccentricity, safety factors and everything else an engineer does.</p>
+  <figure class="narrow"><img src="img/crane-stone.jpg" alt="Stone being lifted into place on site at Clerkenwell" loading="lazy"><figcaption>Fig. 5 — Stone going in on site at Clerkenwell. Credit to be added.</figcaption></figure>
+</section>
+
+<section id="stairs">
+  <h2><span class="n">05</span>Stairs, and the sofa test</h2>
+  <p>The stair is the same module on every floor: a U with two flights and a half-landing, never a spiral. Each storey is 18 risers of about 167 mm, nine per flight, in two flights of eight treads at 280 mm. Treads are worked stone from the same quarry, on a hidden steel carriage. Poured concrete only if somebody can make it beautiful.</p>
+  <div class="grid2">
+    <figure><img src="img/steel-stair.jpg" alt="Steel stair inside 15 Clerkenwell Close" loading="lazy"><figcaption>Fig. 6a — A steel-plate stair against fair-faced concrete, from the Clerkenwell shoot. A precedent for a stair that isn't poured concrete.</figcaption></figure>
+    <figure><img src="img/interior-lobby.jpg" alt="Lobby interior at Clerkenwell with two sofas" loading="lazy"><figcaption>Fig. 6b — Also from the shoot: sofas, successfully delivered.</figcaption></figure>
+  </div>
+  <figure>
+    <svg viewBox="0 0 420 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="U-shaped stair plan with sofa path">
+<rect width="420" height="710" fill="#fff"/>
+<rect x="70" y="40.0" width="280.0" height="210.0" fill="#e6f3fd" stroke="#1f5a9e" stroke-width="1.5"/>
+<rect x="70" y="250.0" width="130.0" height="224.00000000000003" fill="#fff" stroke="#1f5a9e" stroke-width="1.5"/>
+<line x1="70" y1="278.0" x2="200.0" y2="278.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="306.0" x2="200.0" y2="306.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="334.00000000000006" x2="200.0" y2="334.00000000000006" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="362.0" x2="200.0" y2="362.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="390.0" x2="200.0" y2="390.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="418.0" x2="200.0" y2="418.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="446.00000000000006" x2="200.0" y2="446.00000000000006" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="70" y1="474.0" x2="200.0" y2="474.0" stroke="#c4ccd6" stroke-width="1"/>
+<rect x="70" y="474.0" width="130.0" height="165.99999999999997" fill="none" stroke="#c4ccd6" stroke-dasharray="6 4"/>
+<rect x="220.0" y="250.0" width="130.0" height="224.00000000000003" fill="#fff" stroke="#1f5a9e" stroke-width="1.5"/>
+<line x1="220.0" y1="278.0" x2="350.0" y2="278.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="306.0" x2="350.0" y2="306.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="334.00000000000006" x2="350.0" y2="334.00000000000006" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="362.0" x2="350.0" y2="362.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="390.0" x2="350.0" y2="390.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="418.0" x2="350.0" y2="418.0" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="446.00000000000006" x2="350.0" y2="446.00000000000006" stroke="#c4ccd6" stroke-width="1"/>
+<line x1="220.0" y1="474.0" x2="350.0" y2="474.0" stroke="#c4ccd6" stroke-width="1"/>
+<rect x="220.0" y="474.0" width="130.0" height="165.99999999999997" fill="none" stroke="#c4ccd6" stroke-dasharray="6 4"/>
+<rect x="200.0" y="250.0" width="20.0" height="390.0" fill="#c4ccd6" stroke="#0c2a4d" stroke-width="1"/>
+<g transform="translate(135.0,500.0) rotate(-90)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.5" stroke="#1f5a9e" stroke-width="1.8"/></g>
+<g transform="translate(150.0,215.0) rotate(-90)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.12" stroke="#1f5a9e" stroke-width="0.7"/></g>
+<g transform="translate(185.0,180.0) rotate(-60)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.12" stroke="#1f5a9e" stroke-width="0.7"/></g>
+<g transform="translate(215.0,180.0) rotate(-10)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.12" stroke="#1f5a9e" stroke-width="0.7"/></g>
+<g transform="translate(230.0,180.0) rotate(-125)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.12" stroke="#1f5a9e" stroke-width="0.7"/></g>
+<g transform="translate(270.0,240.0) rotate(-105)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.12" stroke="#1f5a9e" stroke-width="0.7"/></g>
+<g transform="translate(285.0,500.0) rotate(-90)"><rect x="-125" y="-47.5" width="250" height="95" rx="10" fill="#a9d4f5" fill-opacity="0.5" stroke="#1f5a9e" stroke-width="1.8"/></g>
+<text x="135.0" y="658.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#1f5a9e" font-weight="700" letter-spacing=".06em">FROM LOWER HALL</text>
+<text x="285.0" y="658.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#1f5a9e" font-weight="700" letter-spacing=".06em">TO UPPER FLOOR</text>
+<text x="210.0" y="28.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="middle" fill="#0c2a4d" font-weight="700" letter-spacing=".06em">HALF-LANDING 2.10 m</text>
+<text x="135.0" y="360.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">FLIGHT 1</text>
+<text x="285.0" y="360.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">FLIGHT 2</text>
+<text x="135.0" y="374.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#1f5a9e" font-weight="400" letter-spacing=".06em">1.30 m</text>
+<text x="285.0" y="374.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#1f5a9e" font-weight="400" letter-spacing=".06em">1.30 m</text>
+<text x="210.0" y="678.0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9" text-anchor="middle" fill="#0c2a4d" font-weight="400" letter-spacing=".06em">well 0.20 m</text>
+<text x="210" y="696" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" text-anchor="middle" fill="#1f5a9e" letter-spacing=".18em">SOFA 2.50 × 0.95 m · PLAN</text>
+</svg>
+    <figcaption>Fig. 6 — Stair plan. Ghost rectangles are a 2.5 × 0.95 m sofa moving through the half-landing, positions from the simulation below.</figcaption>
+  </figure>
+
+  <h3>Result</h3>
+  <p>I simulated a 2.5 m × 0.95 m rectangle moving from the lower hall, up the first flight, round the half-landing and down the second flight. The test is deliberately harsh: the sofa stays level in plan (real carriers tilt it along the slope), and the well between flights is treated as a solid wall. Smallest half-landing depth that lets the sofa through:</p>
+  <table>
+    <tr><th>Clear flight width</th><th class="num">Well</th><th class="num">Min. landing depth</th></tr>
+    <tr><td>1.00 m</td><td class="num">0.1 / 0.2 m</td><td class="num">2.50 m</td></tr>
+    <tr><td>1.10 m</td><td class="num">0.1 / 0.2 m</td><td class="num">2.50 m</td></tr>
+    <tr><td>1.20 m</td><td class="num">0.1 / 0.2 m</td><td class="num">2.50 m</td></tr>
+    <tr><td><b>1.30 m</b></td><td class="num">0.1 / 0.2 m</td><td class="num"><b>2.05 m</b></td></tr>
+    <tr><td>1.40 m</td><td class="num">0.1 / 0.2 m</td><td class="num">1.90 m</td></tr>
+  </table>
+  <div class="callout"><span class="pill spec">Standard</span> <b>Flights 1.30 m clear. Well 0.20 m. Half-landing 2.10 m deep.</b> Core footprint about 2.8 × 4.4 m. At 1.2 m wide the stair only works if the landing is as deep as the sofa is long, so 1.3 m is the width where the problem stops being annoying. Headroom 2.2 m minimum.</div>
+  <p class="small"><b>Not tested:</b> doorways and corridors, and a sofa that has to be stood on end. Draft rule for those is 1.3 m corridors and 1.0 m clear door openings, but I haven't run that. Check riser and going limits against Irish Building Regulations TGD Part K (or your local equivalent) before drawing anything. The simulation script is in this repo as <a href="sofa.py"><code>sofa.py</code></a> if you want to try your own sofa.</p>
+</section>
+
+<section id="machines">
+  <h2><span class="n">06</span>Cutting it by machine</h2>
+  <p>No boys with chisels. Quarries already free blocks with diamond wire saws, and the same technology is used for finishing: water-cooled diamond wire and bridge saws cut blocks with high precision and less waste. CNC saws and multi-axis machining centres then cut posts to length and bore the dowel sockets to a tolerance a mason's mallet can't match. The quarry-face finish stays on the outside. Only the ends and the sockets are machined, which is the cheap bit.</p>
+  <div class="grid2">
+    <figure><div class="slot">IMAGE 04 · DIAMOND WIRE SAW<br>/img/04-wire-saw.jpg</div><figcaption>Fig. 7a — Wire saw in the quarry.</figcaption></figure>
+    <figure><div class="slot">IMAGE 05 · CNC STONE BRIDGE SAW<br>/img/05-cnc-saw.jpg</div><figcaption>Fig. 7b — CNC cutting of post ends.</figcaption></figure>
+  </div>
+  <div class="grid2">
+    <figure><img src="img/quarry-blocks.jpg" alt="Limestone blocks at a quarry" loading="lazy"><figcaption>Fig. 7c — Blocks freed from the quarry. Raw faces like these are what the façade shows.</figcaption></figure>
+    <figure><img src="img/quarry-face.jpg" alt="Quarry face with vertical cut lines" loading="lazy"><figcaption>Fig. 7d — Quarry face with vertical cut lines where blocks are separated.</figcaption></figure>
+  </div>
+</section>
+
+<section id="open">
+  <h2><span class="n">07</span>The open-source bit</h2>
+  <p>The closest precedent is WikiHouse, an open-source building system with free CNC files and a 600 mm design grid, aimed at timber. I couldn't find an equivalent for structural stone, so as far as I can tell the gap is real. That makes this a "go build it" rather than a "go download it".</p>
+  <h3>Proposed repository</h3>
+  <table>
+    <tr><th>Folder</th><th>Contents</th></tr>
+    <tr><td><code>/spec</code></td><td>Interface standard OA-01: post, head, plate, stair module, tolerances</td></tr>
+    <tr><td><code>/cad</code></td><td>Parametric post, plate and stair in open formats (FreeCAD, DXF, STEP)</td></tr>
+    <tr><td><code>/tools</code></td><td>Sofa test, load check, cutting-list generator</td></tr>
+    <tr><td><code>/engineering</code></td><td>Calculations, test results and engineer sign-off, each versioned</td></tr>
+    <tr><td><code>/supply</code></td><td>Quarries and masons who have tested stone to the standard</td></tr>
+  </table>
+  <p>Licences: CERN-OHL-S for the hardware designs, MIT for code, CC BY-SA for text. The step that matters most is not the CAD. It is getting a structural engineer to sign off the post-and-plate joint and getting crush and shear tests on real blocks. Without those it's a nice drawing.</p>
+</section>
+
+<section id="society">
+  <h2><span class="n">08</span>What this says about us</h2>
+  <p><span class="pill fact">Fact</span> The industry standard is whatever is quickest to price and easiest to insure. Concrete and steel have catalogues, codes, suppliers and contractors who've built the same thing a hundred times. Structural stone has a handful of specialists.</p>
+  <p><span class="pill opinion">Opinion</span> That isn't a moral failing so much as a pricing one. Carbon, waste and longevity mostly don't appear on the quote, so the cheapest-to-price option wins and gets called progress. Fixing it means making the better option as easy to specify as the worse one, which is exactly what a standard like this is for.</p>
+  <p><span class="pill opinion">Opinion</span> The video's own moral, "buildings are lying to us", is a bit rich as a rhetorical flourish. A thin stone veneer on a steel frame isn't a lie, it's a cost decision. Worth being honest about that, or the argument invites an easy rebuttal.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Sources</b>
+    <ol>
+      <li>Open City, <a href="https://open-city.org.uk/films/15clerkenwellclose">15 Clerkenwell Close</a></li>
+      <li>RIBA, <a href="https://www.architecture.com/knowledge-and-resources/knowledge-landing-page/forward-to-the-stone-age">Forward to the Stone Age</a></li>
+      <li>Architextures, <a href="https://architextures.org/stories/finchley-road-by-groupwork">Finchley Road by Groupwork</a></li>
+      <li>Yale Constructs, <a href="https://www.architecture.yale.edu/publications/481-constructs-fall-2025/conversations-amin-taha">Conversations: Amin Taha</a></li>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/15_Clerkenwell_Close">15 Clerkenwell Close</a></li>
+      <li>IRENA, <a href="https://www.irena.org/Decarbonising-hard-to-abate-sectors-with-renewables-Enablers-and-recommendations/Industry-sector/Cement">Cement sector</a></li>
+      <li>Blok &amp; Nieuwlaar, <i>Introduction to Energy Analysis</i> (cement energy example, 2020)</li>
+      <li>EPA, <a href="https://www.epa.gov/sites/default/files/2015-12/documents/cement.pdf">Energy efficiency in cement manufacturing</a></li>
+      <li>IStructE, <a href="https://www.istructe.org/resources/guidance/how-to-specify-lower-carbon-concrete/">How to specify lower carbon concrete</a></li>
+      <li>Historic Environment Scotland, <a href="https://www.engineshed.scot/media/1992/embodied-carbon-of-natural-stone-in-scotland-a-methodology-sandstone.pdf">Embodied carbon of natural stone</a></li>
+      <li>ASTM C568 (limestone dimension stone); Indiana Geological Survey limestone data; <i>Masonry Design and Detailing</i></li>
+      <li>WikiHouse, <a href="https://www.wikihouse.cc/design/designing-for-wikihouse">Designing for WikiHouse</a></li>
+      <li>EPD, <a href="https://www.environdec.com/library/epd26742">Reneszánsz Kőfaragó, diamond wire saw quarrying</a></li>
+    </ol>
+    <p class="small"><b>Image credits.</b> Photographs from the Clerkenwell shoot: Timothy Soar / GROUPWORK + Amin Taha Architects (via ArchDaily). Drawings: Groupwork. Crane, ammonite and quarry images: source to be confirmed. Check rights before publishing.</p>
+    <p class="small">Working draft. Engineering figures are illustrative and must be checked by a chartered structural engineer. CC BY-SA 4.0.</p>
+  </div>
+</footer>
+</body>
+</html>
