@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A stone frame on a Dublin gap — OPEN ASHLAR</title>
+<meta name="description" content="Two real derelict sites in Dublin, photographed, with an Open Ashlar stone frame visualised on each. What fits, what does not, and what has to be checked first.">
+<style>
+:root{
+  --sky:#a9d4f5; --sky-soft:#e6f3fd; --blue:#1f5a9e; --ink:#0c2a4d;
+  --silver:#c4ccd6; --silver-soft:#eef1f5; --white:#ffffff; --grid:rgba(31,90,158,.07);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--sans);background:var(--white);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-soft) 70%,rgba(255,255,255,0) 100%);padding:72px 0 64px;border-bottom:1px solid var(--silver)}
+.tag{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+h1{font-weight:200;font-size:clamp(40px,8vw,84px);letter-spacing:.06em;line-height:1;margin:18px 0 20px}
+h1 b{font-weight:600}
+.lede{font-size:20px;max-width:640px;color:var(--ink);margin:0}
+.meta{margin-top:28px;font:12px var(--mono);color:var(--blue);letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--silver)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+section{padding:56px 0 8px}
+h2{font-weight:300;font-size:30px;letter-spacing:.02em;margin:0 0 6px}
+h2 .n{font:12px var(--mono);color:var(--blue);letter-spacing:.2em;display:block;margin-bottom:8px}
+h3{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:32px 0 8px}
+p{margin:0 0 16px}
+.small{font-size:14px;color:#3b5878}
+.box{border:1px solid var(--blue);background:rgba(255,255,255,.9);padding:22px 24px;margin:28px 0;position:relative}
+.box::before{content:attr(data-label);position:absolute;top:-9px;left:16px;background:var(--white);padding:0 8px;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.box ol{margin:8px 0 14px;padding-left:22px}
+.box li{margin-bottom:8px}
+.energy{background:var(--sky-soft);border-left:3px solid var(--blue);padding:14px 18px;margin:14px 0 0;font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:18px 0 24px;font-size:15px;background:rgba(255,255,255,.9)}
+th,td{border-bottom:1px solid var(--silver);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue)}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.pill{display:inline-block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--silver);margin-right:6px}
+.pill.fact{border-color:var(--blue);color:var(--blue)}
+.pill.opinion{background:var(--silver-soft)}
+.pill.spec{background:var(--blue);color:#fff;border-color:var(--blue)}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--white);border:1px solid var(--silver)}
+figcaption{font:12px/1.5 var(--mono);color:#3b5878;margin-top:8px;letter-spacing:.04em}
+.slot{border:1px dashed var(--blue);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:12px/1.6 var(--mono);letter-spacing:.08em;color:var(--blue);background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(31,90,158,.06) 11px 12px)}
+figure img{width:100%;display:block;border:1px solid var(--silver)}
+figure.has .slot{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr} td.num,th.num{white-space:normal} table{font-size:14px} th,td{padding:8px 6px}}
+.callout{background:var(--silver-soft);border-left:3px solid var(--silver);padding:14px 18px;margin:20px 0;font-size:15.5px}
+code,.mono{font-family:var(--mono);font-size:.9em}
+
+.collage{max-width:1100px;margin:36px auto 0;padding:0 24px}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;grid-auto-flow:dense;gap:6px}
+.mosaic a{position:relative;display:block;overflow:hidden;border:1px solid var(--silver);background:var(--silver-soft)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) contrast(1.03);transition:filter .3s}
+.mosaic a::after{content:"";position:absolute;inset:0;background:var(--sky);mix-blend-mode:multiply;opacity:.28;transition:opacity .3s;pointer-events:none}
+.mosaic a:hover img{filter:none}.mosaic a:hover::after{opacity:0}
+.mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}.mosaic .h3{grid-row:span 3}.mosaic .h4{grid-row:span 4}
+.collage figcaption{margin-top:10px}
+figure.narrow{max-width:560px}
+.next{display:block;border:1px solid var(--blue);padding:22px 26px;margin:48px 0 0;text-decoration:none;background:var(--sky-soft);color:var(--ink)}
+.next small{display:block;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.next strong{font-weight:300;font-size:26px}
+.next:hover{background:var(--sky)}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaic .w2{grid-column:span 2}.mosaic .h3,.mosaic .h4{grid-row:span 2}}
+footer{margin-top:72px;border-top:1px solid var(--silver);padding:32px 0 56px;font-size:14px;color:#3b5878;background:var(--silver-soft)}
+footer ol{padding-left:20px;margin:8px 0}
+footer li{margin-bottom:6px}
+
+.back{display:inline-block;margin:22px 0 0;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.chain{counter-reset:c;list-style:none;margin:18px 0;padding:0}
+.chain li{counter-increment:c;border-left:2px solid var(--blue);padding:2px 0 14px 22px;margin:0;position:relative}
+.chain li::before{content:counter(c);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:600 12px/26px var(--mono);text-align:center}
+.chain b{display:block;font-size:15px}
+.chain span{font:12px/1.6 var(--mono);color:#3b5878}
+pre.cmd{background:var(--ink);color:#d9ecfb;padding:14px 16px;border-radius:4px;overflow-x:auto;font:12.5px/1.6 var(--mono)}
+
+.pair{display:grid;grid-template-columns:1fr;gap:14px}
+figure.big img{border:1px solid var(--silver)}
+.ai{display:inline-block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:2px 8px;margin-right:6px}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="tag">Open Ashlar · Dublin · working draft v0.1</div>
+<h1>A STONE FRAME <b>ON A DUBLIN GAP</b></h1>
+<p class="lede">I photographed two derelict sites in Dublin and asked what they would look like with an Open Ashlar frame on them. This page has the photographs, the pictures, what went wrong on the way, and what a real project would have to check first.</p>
+<div class="meta"><a href="index.html" style="color:inherit">← OPEN ASHLAR</a> · 28 NOV 2026 · PHOTOS: NIALL O'HARA</div>
+</div></header>
+<nav><div class="wrap"><a href="index.html">← Open Ashlar</a><a href="#why">Why gaps</a><a href="#nk">North King St</a><a href="#gap">Beside Connell's</a><a href="#fit">What fits</a><a href="#how">How the pictures were made</a><a href="#check">To check first</a></div></nav>
+<main class="wrap">
+
+<section>
+<div class="callout"><span class="pill fact">Read this first</span> <span class="ai">AI-generated visualisation</span> The "after" pictures on this page were made by an AI image editor working from my own photographs. They are <b>indicative only</b>. The window sizes, the number of bays and the proportions are the AI's choices, not drawn to the Open Ashlar module, and nobody has checked them against a survey. The "before" photographs are real. Nothing here is a planning proposal, and I do not own or represent either site.</div>
+</section>
+
+<section>
+<h2 id="why"><span class="n">01 · WHY GAPS</span>The plots a stone frame is for</h2>
+<p>Open Ashlar is meant for the awkward sites that developers skip: narrow, in a terrace, with a neighbour on each side. Dublin has plenty. A frame of repeated stone posts on a fixed grid is a good fit in principle, because the structure goes up fast on a small footprint, the posts are the finish, and nothing needs cladding.</p>
+<p><span class="pill opinion">Opinion</span> A derelict gap in a street is also where the idea is easiest to judge. You do not have to imagine the street. You can see it, and see whether the new building belongs.</p>
+</section>
+
+<section>
+<h2 id="nk"><span class="n">02 · SITE 1</span>North King Street, Smithfield</h2>
+<p>The tall narrow building with the murals, beside the arched garage door marked 80A, in the terrace near the Cobblestone pub. The brick block on the left is the neighbour I kept exactly as photographed.</p>
+<figure class="big"><img src="img/dublin-nk-before.jpg" alt="North King Street, Dublin: derelict mural-covered building beside an arched garage door" loading="lazy"><figcaption>Fig. 1a — Before. Photograph by Niall O'Hara, panorama mode.</figcaption></figure>
+<figure class="big"><img src="img/dublin-nk-after.jpg" alt="AI visualisation of a four-storey limestone stone-frame building on North King Street" loading="lazy"><figcaption>Fig. 1b — After. <span class="ai">AI</span> Four-storey stone frame, glazing between the posts, timber door on a two-step plinth, parapet with a small cornice. Indicative only. The stone came out cream limestone rather than the rose sandstone I asked for.</figcaption></figure>
+<p><span class="pill fact">Fact</span> The terrace has protected structures in it. I have not confirmed whether this plot is one, and that decides everything (section 05).</p>
+</section>
+
+<section>
+<h2 id="gap"><span class="n">03 · SITE 2</span>The gap beside Connell's</h2>
+<p>A hoarded gap between Meta Strength (no. 87) and Connell's, with steel beams still hanging over it and a For Sale sign on the next building. I have not pinned down the street. <span class="pill spec">Open</span> If you know it, tell me.</p>
+<figure class="big"><img src="img/dublin-gap-before.jpg" alt="A hoarded gap between two buildings, with exposed steel beams, beside Connell's" loading="lazy"><figcaption>Fig. 2a — Before. Photograph by Niall O'Hara, panorama mode.</figcaption></figure>
+<figure class="big"><img src="img/dublin-gap-after.jpg" alt="AI visualisation of a four-storey limestone stone-frame building filling the gap beside Connell's" loading="lazy"><figcaption>Fig. 2b — After. <span class="ai">AI</span> Pale limestone frame filling the gap flush with its neighbours at roughly the same roofline. Indicative only.</figcaption></figure>
+</section>
+
+<section>
+<h2 id="fit"><span class="n">04 · WHAT FITS</span>The module meets a real plot</h2>
+<table>
+<tr><th>Open Ashlar module (OA-01)</th><th>Draft value</th></tr>
+<tr><td>Bay grid</td><td class="num">4.8 m</td></tr>
+<tr><td>Storey height</td><td class="num">3.0 m</td></tr>
+<tr><td>Stone post</td><td class="num">400 × 400 mm, 2,800 mm per storey</td></tr>
+<tr><td>Steel beam</td><td class="num">300 deep × 150 wide, under a 200 mm slab</td></tr>
+<tr><td>Parapet</td><td class="num">600 mm</td></tr>
+<tr><td>Plinth and door step</td><td class="num">450 mm, two 225 mm steps</td></tr>
+</table>
+<p>My rough reading of the photographs, <b>not a survey</b>: the North King Street plot is about two bays wide (around 9.6 m). The gap beside Connell's is narrower, closer to a bay and a half (around 7 m).</p>
+<div class="callout"><span class="pill opinion">Opinion</span> <b>The second site is the interesting one.</b> A fixed 4.8 m grid does not divide into a plot that is 7 m wide. Real infill plots almost never match a module. If Open Ashlar is going to be useful on gaps like this, the standard needs an adjustable end bay, or a narrow half-bay unit, written in from the start. That is a design question for the standard, and I would rather find it now from a photograph than later on site.</div>
+</section>
+
+<section>
+<h2 id="how"><span class="n">05 · HOW THE PICTURES WERE MADE</span>Three attempts, one that worked</h2>
+<ol class="chain">
+<li><b>A drawn elevation</b><span>A flat drawing of the frame next to two guessed neighbours, with a plan. Not from the photographs, so no use.</span></li>
+<li><b>A 3D render pasted into the photo</b><span>A real 3D model, lit and set in perspective by eye. Better depth, still obviously computer-drawn, and the panorama distortion made an exact match impossible.</span></li>
+<li><b>An AI image editor given the photograph</b><span>Told to replace the building and keep everything else. The lighting, shadows, cars, people and neighbours stayed, and the new building looks like it was always there. This is what Figs 1b and 2b are.</span></li>
+</ol>
+<p><span class="pill opinion">Opinion</span> For a quick "what would it look like" test, the AI editor beats anything I could build by hand. For anything that has to be <i>right</i>, such as dimensions, it is the wrong tool, which is why every picture here is labelled.</p>
+<figure class="big"><img src="img/dublin-plan.jpg" alt="Schematic ground-floor plan and elevation sheet, North King Street" loading="lazy"><figcaption>Fig. 3 — Attempt 1, kept for the plan. A schematic ground-floor plan on an <b>assumed</b> 10 × 10 m plot with guessed neighbours. Shows how the posts, door and steps sit on the OA-01 grid. Not surveyed.</figcaption></figure>
+</section>
+
+<section>
+<h2 id="check"><span class="n">06 · TO CHECK FIRST</span>Before anyone draws anything</h2>
+<table>
+<tr><th>Question</th><th>Because</th></tr>
+<tr><td>Is the plot or the building on it a protected structure, or in an architectural conservation area?</td><td>It could rule out demolition, or force a very different design. This page does not settle it.</td></tr>
+<tr><td>Who owns it, and is it on the derelict sites register?</td><td>Decides whether it can be bought, and what the council can do</td></tr>
+<tr><td>What are the real plot width, depth and party-wall condition?</td><td>The bay layout depends on them (section 04)</td></tr>
+<tr><td>Fire, escape and the neighbouring walls</td><td>Glazing straight onto a party line and a stone frame both need an engineer</td></tr>
+<tr><td>Foundations and ground conditions</td><td>Stone posts are heavy, and the plot may have a basement or old vaults</td></tr>
+<tr><td>Cost against a conventional frame</td><td>Not estimated here at all</td></tr>
+</table>
+<p class="small">All of these are open. None has been checked by a planner or an engineer.</p>
+<a class="next" href="index.html"><small>← Back to</small><strong>Open Ashlar</strong><br><span class="small">The idea, the numbers and the how-to.</span></a>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Credits and sources</b><ol>
+<li>Site photographs (Figs 1a, 2a): Niall O'Hara, 2026, taken in panorama mode.</li>
+<li>Figs 1b and 2b: AI-generated edits of those photographs. Indicative only, not to scale, not to the OA-01 module.</li>
+<li>Fig. 3: schematic sheet drawn for this project on an assumed plot.</li>
+<li>Module values: draft Open Ashlar OA-01, see the <a href="index.html">main page</a>; inspired by 15 Clerkenwell Close, GROUPWORK + Amin Taha Architects.</li>
+</ol><p class="small">Working draft. Not planning or engineering advice. CC BY-SA 4.0.</p></div></footer>
+</body></html>
